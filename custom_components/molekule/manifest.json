@@ -1,0 +1,13 @@
+{
+  "domain": "molekule",
+  "name": "Molekule",
+  "codeowners": ["@MatthewGCampbell"],
+  "config_flow": true,
+  "documentation": "https://github.com/MatthewGCampbell/molekule-air-api",
+  "integration_type": "hub",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/MatthewGCampbell/molekule-air-api/issues",
+  "loggers": ["custom_components.molekule", "pycognito"],
+  "requirements": ["pycognito>=2024.2.0"],
+  "version": "1.0.0"
+}
