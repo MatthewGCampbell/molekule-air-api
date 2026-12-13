@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import inspect
 from unittest.mock import MagicMock, patch
 
 import pytest
@@ -113,15 +114,14 @@ def test_cognito_calls() -> None:
 
 
 def test_pycognito_accepts_our_arguments() -> None:
-    """The installed pycognito can be constructed the way we call it."""
+    """The installed pycognito has the interface we call."""
     from pycognito import Cognito
 
-    cognito = Cognito(
+    inspect.signature(Cognito).bind(
         "us-west-2_KqrEZKC6r", "1ec4fa3oriciupg94ugoi84kkk", username="me@example.com"
     )
-    assert cognito.user_pool_region == "us-west-2"
-    assert callable(cognito.authenticate)
-    assert callable(cognito.renew_access_token)
+    inspect.signature(Cognito.authenticate).bind(None, password="pw")
+    inspect.signature(Cognito.renew_access_token).bind(None)
 
 
 def test_tokens_before_login() -> None:

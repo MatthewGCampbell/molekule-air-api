@@ -28,6 +28,12 @@ from .conftest import (
 )
 
 
+def _device(hass: HomeAssistant, entry: MockConfigEntry, serial: str) -> dr.DeviceEntry:
+    """Find a purifier's device (works across Home Assistant versions)."""
+    devices = dr.async_entries_for_config_entry(dr.async_get(hass), entry.entry_id)
+    return next(d for d in devices if (DOMAIN, serial) in d.identifiers)
+
+
 async def _poll(hass: HomeAssistant, seconds: int = 61) -> None:
     async_fire_time_changed(hass, dt_util.utcnow() + timedelta(seconds=seconds))
     await hass.async_block_till_done(wait_background_tasks=True)
@@ -42,7 +48,7 @@ async def test_setup_and_unload(
     devices = dr.async_entries_for_config_entry(registry, setup.entry_id)
     assert len(devices) == 4
 
-    pro = registry.async_get_device_by_identifier((DOMAIN, AIR_PRO), setup.entry_id)
+    pro = _device(hass, setup, AIR_PRO)
     assert pro.name == "Living Room"
     assert pro.manufacturer == "Molekule"
     assert pro.model == "Air Pro"
@@ -194,8 +200,7 @@ async def test_removed_device(
     hass: HomeAssistant, setup: MockConfigEntry, cloud: FakeCloud
 ) -> None:
     """A purifier gone from the account is unavailable and can be deleted."""
-    registry = dr.async_get(hass)
-    basement = registry.async_get_device_by_identifier((DOMAIN, AIR), setup.entry_id)
+    basement = _device(hass, setup, AIR)
     assert not await async_remove_config_entry_device(hass, setup, basement)
 
     cloud.devices = [d for d in cloud.devices if d["serialNumber"] != AIR]
