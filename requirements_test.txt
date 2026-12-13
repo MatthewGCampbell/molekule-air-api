@@ -1,0 +1,3 @@
+pytest-homeassistant-custom-component
+pycognito>=2024.2.0
+ruff

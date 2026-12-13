@@ -1,0 +1,20 @@
+{
+  "entity": {
+    "fan": {
+      "purifier": {
+        "default": "mdi:air-purifier",
+        "state": {
+          "off": "mdi:air-purifier-off"
+        }
+      }
+    },
+    "sensor": {
+      "filter_life": {
+        "default": "mdi:air-filter"
+      },
+      "air_quality": {
+        "default": "mdi:air-filter"
+      }
+    }
+  }
+}

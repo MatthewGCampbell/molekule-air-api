@@ -1,0 +1,75 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Sign in to Molekule",
+        "description": "Enter the email and password you use in the Molekule app.",
+        "data": {
+          "username": "Email",
+          "password": "Password"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Reauthenticate Molekule",
+        "description": "The password for {username} no longer works. Enter the current one.",
+        "data": {
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "The email or password is incorrect.",
+      "cannot_connect": "Could not connect to Molekule. Try again later.",
+      "unknown": "Unexpected error. Check the logs for details."
+    },
+    "abort": {
+      "already_configured": "This Molekule account is already set up.",
+      "reauth_successful": "Reauthentication was successful."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "scan_interval": "Update interval"
+        },
+        "data_description": {
+          "scan_interval": "How often to ask the Molekule cloud for the state of your purifiers."
+        }
+      }
+    }
+  },
+  "entity": {
+    "fan": {
+      "purifier": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "auto": "Auto Protect",
+              "silent": "Auto Protect (silent)"
+            }
+          }
+        }
+      }
+    },
+    "sensor": {
+      "filter_life": {
+        "name": "Filter life"
+      },
+      "air_quality": {
+        "name": "Air quality",
+        "state": {
+          "good": "Good",
+          "moderate": "Moderate",
+          "bad": "Bad",
+          "very_bad": "Very bad"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "command_failed": {
+      "message": "Molekule did not accept the command: {error}"
+    }
+  }
+}
